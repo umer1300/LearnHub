@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses - LearnHub</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+}
+
+header {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+nav {
+    background: #173f5f;
+    text-align: center;
+    padding: 16px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #58d5c9;
+}
+
+main {
+    max-width: 1100px;
+    width: 90%;
+    margin: 40px auto;
+}
+
+section {
+    background: white;
+    padding: 28px;
+    margin-bottom: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+section h2 {
+    color: #102a43;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.course-details {
+    background: #f1f6fa;
+    border: 1px solid #dce6ed;
+    border-radius: 10px;
+    margin: 15px 0;
+    padding: 18px;
+}
+
+summary {
+    color: #176b87;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px;
+}
+
+summary:hover {
+    color: #102a43;
+}
+
+.course-details > details {
+    background: white;
+    border: 1px solid #dce6ed;
+    border-radius: 9px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 22px auto;
+    border: none;
+    border-radius: 12px;
+}
+
+.progress-area {
+    margin: 18px 0;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #102a43;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #dce6ed;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #176b87;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.complete-btn {
+    display: block;
+    background: #176b87;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    margin: 15px 0 5px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.complete-btn:hover {
+    background: #102a43;
+}
+
+.complete-btn:disabled {
+    background: #16865b;
+    cursor: default;
+}
+
+#studentStatus {
+    background: #e0f2fe;
+    color: #102a43;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+#loading {
+    text-align: center;
+    padding: 15px;
+    color: #176b87;
+}
+
+#message {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+/* Progress page button */
+
+.progress-link {
+    display: inline-block;
+    background: #102a43;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.progress-link:hover {
+    background: #176b87;
+}
+
+/* Quiz section */
+
+.quiz-section {
+    background: linear-gradient(135deg, #102a43, #176b87);
+    color: white;
+    text-align: center;
+    padding: 38px 25px;
+}
+
+.quiz-section h2 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.quiz-section p {
+    color: #e0f2fe;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.quiz-link {
+    display: inline-block;
+    background: #58d5c9;
+    color: #102a43;
+    padding: 13px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 22px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.quiz-link:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+footer {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+    line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+
+    main {
+        width: 94%;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    iframe {
+        width: 100%;
+    }
+
+    .progress-label {
+        font-size: 12px;
+    }
+
+    .quiz-section h2 {
+        font-size: 23px;
+    }
+}
+
+</style>
+</head>
+<script type="module" src="auth-guard.js"></script>
+<body>
+
+<header>
+    <h1>LearnHub</h1>
+    <p>Learn Something New Every Day</p>
+</header>
+
+<nav>
+    <a href="introo.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="courses.html">Courses</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="progress.html">My Progress</a>
+    <a href="contact.html">Contact Us</a>
+</nav>
+
+<main>
+
+    <section>
+        <h2>Our Courses</h2>
+
+        <p>
+            Welcome to LearnHub courses.
+            Select a course and choose a video lesson
+            to start learning.
+        </p>
+
+        <div id="studentStatus">Checking your account...</div>
+
+        <a href="progress.html" class="progress-link">
+            View My Progress
+        </a>
+
+        <div id="loading">Loading your learning progress...</div>
+        <p id="message" role="status"></p>
+    </section>
+
+
+    <!-- PROGRAMMING FUNDAMENTALS -->
+
+    <section class="course-details" data-course="programming">
+
+        <details>
+            <summary>Programming Fundamentals</summary>
+
+            <div class="progress-area">
+                <div class="progress-label">
+                    <span>Course Progress</span>
+                    <span id="programming-percent">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="programming-bar"></div>
+                </div>
+            </div>
+
+            <p>Select a lesson:</p>
+
+            <details>
+                <summary>Lesson 1: Introduction to C Programming</summary>
+
+                <iframe src="https://www.youtube.com/embed/KJgsSFOSQv0"
+                    title="Introduction to C Programming"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="programming"
+                    data-lesson="1">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 2: Variables and Data Types</summary>
+
+                <iframe src="https://www.youtube.com/embed/KJgsSFOSQv0?start=1251"
+                    title="Variables and Data Types"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="programming"
+                    data-lesson="2">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 3: Arrays and Functions</summary>
+
+                <iframe src="https://www.youtube.com/embed/KJgsSFOSQv0?start=5804"
+                    title="Arrays and Functions"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="programming"
+                    data-lesson="3">
+                    Mark as Completed
+                </button>
+            </details>
+
+        </details>
+    </section>
+
+
+    <!-- PYTHON PROGRAMMING -->
+
+    <section class="course-details" data-course="python">
+
+        <details>
+            <summary>Python Programming</summary>
+
+            <div class="progress-area">
+                <div class="progress-label">
+                    <span>Course Progress</span>
+                    <span id="python-percent">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="python-bar"></div>
+                </div>
+            </div>
+
+            <p>Select a lesson:</p>
+
+            <details>
+                <summary>Lesson 1: Introduction to Python</summary>
+
+                <iframe src="https://www.youtube.com/embed/eWRfhZUzrAc"
+                    title="Introduction to Python"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="python"
+                    data-lesson="1">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 2: Variables and Data Types</summary>
+
+                <iframe src="https://www.youtube.com/embed/eWRfhZUzrAc?start=2632"
+                    title="Python Variables and Data Types"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="python"
+                    data-lesson="2">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 3: Functions and Loops</summary>
+
+                <iframe src="https://www.youtube.com/embed/eWRfhZUzrAc?start=7590"
+                    title="Python Functions and Loops"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="python"
+                    data-lesson="3">
+                    Mark as Completed
+                </button>
+            </details>
+
+        </details>
+    </section>
+
+
+    <!-- WEB DEVELOPMENT -->
+
+    <section class="course-details" data-course="web">
+
+        <details>
+            <summary>Web Development</summary>
+
+            <div class="progress-area">
+                <div class="progress-label">
+                    <span>Course Progress</span>
+                    <span id="web-percent">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="web-bar"></div>
+                </div>
+            </div>
+
+            <p>Select a lesson:</p>
+
+            <details>
+                <summary>Lesson 1: Introduction to HTML</summary>
+
+                <iframe src="https://www.youtube.com/embed/a_iQb1lnAEQ"
+                    title="Introduction to HTML"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="web"
+                    data-lesson="1">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 2: Introduction to CSS</summary>
+
+                <iframe src="https://www.youtube.com/embed/a_iQb1lnAEQ?start=3786"
+                    title="Introduction to CSS"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="web"
+                    data-lesson="2">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 3: Building Websites</summary>
+
+                <iframe src="https://www.youtube.com/embed/a_iQb1lnAEQ?start=8427"
+                    title="Building Websites"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="web"
+                    data-lesson="3">
+                    Mark as Completed
+                </button>
+            </details>
+
+        </details>
+    </section>
+
+
+    <!-- JAVASCRIPT PROGRAMMING -->
+
+    <section class="course-details" data-course="javascript">
+
+        <details>
+            <summary>JavaScript Programming</summary>
+
+            <div class="progress-area">
+                <div class="progress-label">
+                    <span>Course Progress</span>
+                    <span id="javascript-percent">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="javascript-bar"></div>
+                </div>
+            </div>
+
+            <p>Select a lesson:</p>
+
+            <details>
+                <summary>Lesson 1: JavaScript Basics</summary>
+
+                <iframe src="https://www.youtube.com/embed/jS4aFq5-91M"
+                    title="JavaScript Basics"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="javascript"
+                    data-lesson="1">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 2: Functions and Conditions</summary>
+
+                <iframe src="https://www.youtube.com/embed/jS4aFq5-91M?start=1108"
+                    title="JavaScript Functions and Conditions"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="javascript"
+                    data-lesson="2">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 3: Arrays and Objects</summary>
+
+                <iframe src="https://www.youtube.com/embed/jS4aFq5-91M?start=1410"
+                    title="JavaScript Arrays and Objects"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="javascript"
+                    data-lesson="3">
+                    Mark as Completed
+                </button>
+            </details>
+
+        </details>
+    </section>
+
+
+    <!-- COMPUTER SCIENCE -->
+
+    <section class="course-details" data-course="computer">
+
+        <details>
+            <summary>Computer Science Fundamentals</summary>
+
+            <div class="progress-area">
+                <div class="progress-label">
+                    <span>Course Progress</span>
+                    <span id="computer-percent">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="computer-bar"></div>
+                </div>
+            </div>
+
+            <p>Select a lesson:</p>
+
+            <details>
+                <summary>Lesson 1: Introduction to Computer Science</summary>
+
+                <iframe src="https://www.youtube.com/embed/PaPN51Mm5qQ"
+                    title="Introduction to Computer Science"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="computer"
+                    data-lesson="1">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 2: Computer Architecture</summary>
+
+                <iframe src="https://www.youtube.com/embed/PaPN51Mm5qQ?start=3888"
+                    title="Computer Architecture"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="computer"
+                    data-lesson="2">
+                    Mark as Completed
+                </button>
+            </details>
+
+            <details>
+                <summary>Lesson 3: Programming Concepts</summary>
+
+                <iframe src="https://www.youtube.com/embed/PaPN51Mm5qQ?start=6379"
+                    title="Programming Concepts"
+                    allowfullscreen></iframe>
+
+                <button class="complete-btn"
+                    data-course="computer"
+                    data-lesson="3">
+                    Mark as Completed
+                </button>
+            </details>
+
+        </details>
+    </section>
+
+
+    <!-- QUIZ SECTION -->
+
+    <section class="quiz-section">
+
+        <h2>Test Your Knowledge</h2>
+
+        <p>
+            Ready to challenge yourself?
+            Attempt our quizzes after completing your lessons
+            and see how much you have learned.
+        </p>
+
+        <a href="quiz.html" class="quiz-link">
+            Explore All Quizzes →
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 LearnHub. All Rights Reserved.</p>
+    <p>Empowering Students Through Online Learning.</p>
+</footer>
+
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    collection,
+    doc,
+    getDocs,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+const courses = [
+    "programming",
+    "python",
+    "web",
+    "javascript",
+    "computer"
+];
+
+let currentUser = null;
+let completedLessons = new Set();
+
+const studentStatus = document.getElementById("studentStatus");
+const loading = document.getElementById("loading");
+const message = document.getElementById("message");
+
+
+// Update the progress bars
+
+function updateProgress() {
+
+    courses.forEach(course => {
+
+        let completedCount = 0;
+
+        for (let i = 1; i <= 3; i++) {
+
+            const lessonId = course + "_lesson" + i;
+
+            if (completedLessons.has(lessonId)) {
+                completedCount++;
+            }
+
+        }
+
+        const percentage = Math.round(
+            (completedCount / 3) * 100
+        );
+
+        document.getElementById(course + "-percent")
+            .textContent = percentage + "%";
+
+        document.getElementById(course + "-bar")
+            .style.width = percentage + "%";
+
+    });
+
+}
+
+
+// Load progress from Firebase
+
+async function loadProgress(user) {
+
+    completedLessons.clear();
+
+    const progressRef = collection(
+        db,
+        "users",
+        user.uid,
+        "progress"
+    );
+
+    const snapshot = await getDocs(progressRef);
+
+    snapshot.forEach(document => {
+
+        const data = document.data();
+
+        if (data.completed === true) {
+            completedLessons.add(document.id);
+        }
+
+    });
+
+    updateProgress();
+
+    document.querySelectorAll(".complete-btn")
+        .forEach(button => {
+
+            const id = button.dataset.course +
+                "_lesson" + button.dataset.lesson;
+
+            if (completedLessons.has(id)) {
+
+                button.textContent = "✓ Completed";
+                button.disabled = true;
+
+            }
+
+        });
+
+}
+
+
+// Mark a lesson completed
+
+document.querySelectorAll(".complete-btn")
+.forEach(button => {
+
+    button.addEventListener("click", async () => {
+
+        if (!currentUser) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        const course = button.dataset.course;
+        const lesson = button.dataset.lesson;
+
+        const lessonId = course + "_lesson" + lesson;
+
+        if (completedLessons.has(lessonId)) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+
+            const lessonRef = doc(
+                db,
+                "users",
+                currentUser.uid,
+                "progress",
+                lessonId
+            );
+
+            await setDoc(lessonRef, {
+
+                courseId: course,
+                lessonNumber: Number(lesson),
+                completed: true,
+                updatedAt: serverTimestamp()
+
+            });
+
+            completedLessons.add(lessonId);
+
+            button.textContent = "✓ Completed";
+
+            updateProgress();
+
+            message.style.color = "green";
+            message.textContent =
+                "Lesson completed! Your progress has been saved.";
+
+        } catch (error) {
+
+            console.error(error);
+
+            button.disabled = false;
+            button.textContent = "Mark as Completed";
+
+            message.style.color = "red";
+            message.textContent =
+                "Could not save progress. Please try again.";
+
+        }
+
+    });
+
+});
+
+
+// Check logged-in student
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+
+        window.location.href = "login.html";
+        return;
+
+    }
+
+    currentUser = user;
+
+    studentStatus.textContent =
+        "Welcome, " + (user.displayName || user.email);
+
+    try {
+
+        await loadProgress(user);
+
+        loading.style.display = "none";
+
+    } catch (error) {
+
+        console.error(error);
+
+        loading.textContent =
+            "Could not load progress. Please refresh the page.";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

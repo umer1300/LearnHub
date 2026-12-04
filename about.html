@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - LearnHub</title>
+<style>
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #263445;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background-color: #102a43;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #d9e6f2;
+    font-size: 16px;
+}
+
+/* NAVIGATION */
+nav {
+    background-color: #173f5f;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #58d5c9;
+}
+
+/* MAIN CONTENT */
+main {
+    width: 85%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+h2 {
+    color: #102a43;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #176b87;
+    margin-bottom: 10px;
+}
+
+/* PARAGRAPHS AND LISTS */
+p {
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    margin-left: 25px;
+    margin-bottom: 15px;
+}
+
+/* LINKS AND BUTTONS */
+a {
+    transition: 0.3s;
+}
+
+button, input[type="submit"], input[type="reset"] {
+    background-color: #176b87;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px 5px;
+}
+
+button:hover, input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background-color: #102a43;
+}
+
+/* COURSE LESSONS */
+details {
+    background-color: #f1f6fa;
+    border: 1px solid #dce6ed;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+summary {
+    color: #176b87;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px;
+}
+
+details iframe {
+    width: 100%;
+    max-width: 750px;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* FORMS */
+form {
+    max-width: 650px;
+    margin: auto;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #cbd5df;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid #58d5c9;
+    border-color: #176b87;
+}
+
+/* FOOTER */
+footer {
+    background-color: #102a43;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 650px) {
+    main {
+        width: 92%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+        font-size: 14px;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<script type="module" src="auth-guard.js"></script>
+<body>
+
+    <header>
+        <h1>LearnHub</h1>
+
+        <nav>
+            <a href="introo.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="courses.html">Courses</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="progress.html">My Progress</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>About LearnHub</h2>
+
+            <p>
+                LearnHub is an online learning platform designed
+                to help students gain knowledge and develop new skills.
+                It provides access to different courses and interactive
+                quizzes in one place.
+            </p>
+        </section>
+
+        <section>
+            <h2>Our Mission</h2>
+
+            <p>
+                Our mission is to make education accessible,
+                simple and engaging for everyone. We aim to
+                provide students with useful learning resources
+                and opportunities to improve their skills.
+            </p>
+        </section>
+
+        <section>
+            <h2>Our Objectives</h2>
+
+            <ul>
+                <li>Provide quality online learning resources.</li>
+                <li>Help students develop new skills.</li>
+                <li>Make learning flexible and accessible.</li>
+                <li>Allow students to test their knowledge through quizzes.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Our Vision</h2>
+
+            <p>
+                Our vision is to create a platform where everyone
+                can learn, grow and achieve their educational goals.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LearnHub. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

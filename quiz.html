@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnHub - Quizzes</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+    line-height: 1.6;
+}
+
+header {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+nav {
+    background: #173f5f;
+    text-align: center;
+    padding: 16px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #58d5c9;
+}
+
+main {
+    max-width: 1100px;
+    width: 90%;
+    margin: 40px auto;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    color: #102a43;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.course-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.course-card h2 {
+    color: #102a43;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.course-description {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.quiz-option {
+    border: 1px solid #dce6ed;
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.quiz-option h3 {
+    margin-bottom: 8px;
+    color: #173f5f;
+}
+
+.quiz-option p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.easy {
+    color: #16834a;
+    font-weight: bold;
+}
+
+.medium {
+    color: #b7791f;
+    font-weight: bold;
+}
+
+.hard {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+button {
+    background: #176b87;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #102a43;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+#quizScreen {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.quiz-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.quiz-heading h2 {
+    color: #102a43;
+}
+
+#difficultyLabel {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    background: #e0f2fe;
+    color: #176b87;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: #176b87;
+    transition: width 0.3s;
+}
+
+#questionText {
+    color: #102a43;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.answer-option {
+    display: block;
+    width: 100%;
+    background: #f1f6fa;
+    color: #263445;
+    text-align: left;
+    border: 1px solid #dce6ed;
+    margin: 12px 0;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.answer-option:hover {
+    background: #e0f2fe;
+    color: #102a43;
+}
+
+.answer-option.selected {
+    background: #d8f0f2;
+    border: 2px solid #176b87;
+    color: #102a43;
+}
+
+.answer-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.quiz-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    gap: 10px;
+}
+
+#resultScreen {
+    display: none;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+#resultScreen h2 {
+    color: #102a43;
+    margin-bottom: 15px;
+}
+
+#finalScore {
+    font-size: 38px;
+    color: #176b87;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+#resultMessage {
+    margin-bottom: 25px;
+}
+
+#resultDetails {
+    color: #64748b;
+}
+
+footer {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+@media (max-width: 750px) {
+    main {
+        width: 94%;
+    }
+
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    #quizScreen {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<script type="module" src="auth-guard.js"></script>
+<body>
+
+<header>
+    <h1>LearnHub Quizzes</h1>
+    <p>Test Your Knowledge, Challenge Yourself and Improve!</p>
+</header>
+
+<nav>
+    <a href="introo.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="courses.html">Courses</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="progress.html">My Progress</a>
+    <a href="contact.html">Contact Us</a>
+</nav>
+
+<main>
+
+<div class="intro" id="intro">
+    <h2>Test Your Knowledge</h2>
+    <p>Choose a course and select your preferred difficulty level.</p>
+    <p>Each quiz contains 10 multiple-choice questions.</p>
+</div>
+
+<div id="courseList"></div>
+
+<div id="quizScreen">
+
+    <div class="quiz-heading">
+        <h2 id="quizTitle"></h2>
+        <span id="difficultyLabel"></span>
+    </div>
+
+    <div class="progress-info">
+        <span id="questionNumber"></span>
+        <span>10 Questions</span>
+    </div>
+
+    <div class="progress-bar">
+        <div id="progress"></div>
+    </div>
+
+    <h3 id="questionText"></h3>
+
+    <div id="answerContainer"></div>
+
+    <div class="quiz-buttons">
+        <button onclick="goBack()">Back to Quizzes</button>
+        <button id="nextButton" onclick="nextQuestion()" disabled>
+            Next Question
+        </button>
+    </div>
+
+</div>
+
+<div id="resultScreen">
+
+    <h2>Quiz Completed!</h2>
+    <p>Here is your final result:</p>
+
+    <div id="finalScore"></div>
+
+    <h3 id="resultMessage"></h3>
+
+    <p id="resultDetails"></p>
+
+    <br>
+
+    <button onclick="restartQuiz()">Try Again</button>
+    <button onclick="goBack()">Choose Another Quiz</button>
+
+</div>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 LearnHub. All Rights Reserved.</p>
+    <p>Learn • Practice • Grow</p>
+</footer>
+
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    doc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+/* =====================================
+   QUIZ QUESTION BANK
+   Format:
+   [Question, [Options], Correct Answer Index]
+   ===================================== */
+
+const courses = {
+
+"Programming Fundamentals": {
+
+description: "Learn programming logic, C language and problem solving.",
+
+Easy: [
+["Which symbol is used to end a statement in C?", [";", ":", ".", ","], 0],
+["Which function is the starting point of a C program?", ["start()", "main()", "begin()", "run()"], 1],
+["Which data type stores whole numbers?", ["float", "char", "int", "double"], 2],
+["Which symbol is used for multiplication?", ["+", "*", "/", "%"], 1],
+["Which statement is used to make a decision?", ["if", "printf", "scanf", "return"], 0],
+["Which loop executes while a condition is true?", ["if", "switch", "while", "break"], 2],
+["Which function displays output in C?", ["scanf()", "printf()", "input()", "display()"], 1],
+["Which operator checks equality?", ["=", "==", "!=", ">"], 1],
+["Which keyword sends a value back from a function?", ["break", "continue", "return", "void"], 2],
+["Which header file is needed for printf() and scanf()?", ["stdlib.h", "string.h", "math.h", "stdio.h"], 3]
+],
+
+Medium: [
+["What is the output of printf(\"%d\", 10 + 5 * 2)?", ["30", "20", "25", "40"], 1],
+["Which loop is guaranteed to execute at least once?", ["for", "while", "do-while", "nested for"], 2],
+["What is the index of the first element in a C array?", ["1", "0", "-1", "2"], 1],
+["What does break do inside a loop?", ["Skips one iteration", "Ends the loop", "Restarts the loop", "Ends the program always"], 1],
+["Which operator gives the remainder?", ["/", "*", "%", "//"], 2],
+["What is the output of 17 / 5 when both operands are integers?", ["3.4", "3", "2", "4"], 1],
+["Which is a valid function declaration?", ["int add(int a, int b);", "add int(a,b);", "function add();", "int add = (a,b);"], 0],
+["What does continue do in a loop?", ["Ends the program", "Skips to the next iteration", "Ends the loop", "Returns a value"], 1],
+["Which storage area normally holds local variables?", ["Stack", "Printer", "Monitor", "Keyboard"], 0],
+["What is the output of 8 % 3?", ["1", "2", "3", "0"], 1]
+],
+
+Hard: [
+["What is the output of int x=5; printf(\"%d\", x++ + ++x);?", ["12", "13", "Undefined behavior", "11"], 2],
+["Which statement about recursion is correct?", ["It always uses loops", "A function calls itself", "It cannot return values", "It requires arrays"], 1],
+["What does a pointer store?", ["A character only", "A memory address", "A file name", "An operator"], 1],
+["What is the value of sizeof(char) in C?", ["2 bytes", "4 bytes", "1 byte", "8 bytes"], 2],
+["Which declaration creates a pointer to an integer?", ["int p;", "int *p;", "pointer int p;", "int &p;"], 1],
+["Which function dynamically allocates memory?", ["printf()", "malloc()", "strlen()", "fopen()"], 1],
+["What does NULL commonly represent for a pointer?", ["Address zero or no valid object", "The number 1", "A character", "A loop"], 0],
+["Which function releases dynamically allocated memory?", ["remove()", "free()", "deleteFile()", "clear()"], 1],
+["What is the result of strcmp(\"cat\", \"cat\")?", ["1", "-1", "0", "2"], 2],
+["Which operator accesses a structure member through a pointer?", [".", "::", "->", "&"], 2]
+]
+
+},
+
+"Python Programming": {
+
+description: "Explore Python syntax, functions, lists and programming concepts.",
+
+Easy: [
+["Which symbol is used for comments in Python?", ["//", "#", "/*", "--"], 1],
+["Which function displays output?", ["show()", "echo()", "print()", "write()"], 2],
+["Which data type stores True or False?", ["int", "str", "bool", "float"], 2],
+["How do you create a list?", ["{}", "[]", "()", "<>"], 1],
+["Which keyword defines a function?", ["function", "func", "def", "define"], 2],
+["Which operator is used for exponentiation?", ["^", "**", "//", "%%"], 1],
+["Which function gets input from the user?", ["input()", "scan()", "readline()", "get()"], 0],
+["Which keyword starts a conditional statement?", ["when", "if", "check", "case"], 1],
+["Which value represents no value in Python?", ["0", "False", "None", "Empty"], 2],
+["Which extension is commonly used for Python files?", [".html", ".py", ".java", ".css"], 1]
+],
+
+Medium: [
+["What is the output of len([4, 8, 12])?", ["2", "3", "4", "12"], 1],
+["What does range(5) generate?", ["1 to 5", "0 to 4", "0 to 5", "1 to 4"], 1],
+["Which method adds an item to the end of a list?", ["add()", "append()", "insertEnd()", "push()"], 1],
+["What is the result of 10 // 3?", ["3.33", "3", "1", "4"], 1],
+["Which data structure stores key-value pairs?", ["List", "Tuple", "Dictionary", "Set"], 2],
+["What does break do in a loop?", ["Skips an iteration", "Ends the loop", "Repeats the loop", "Defines a function"], 1],
+["Which keyword handles an exception?", ["catch", "except", "error", "handle"], 1],
+["What does [1, 2, 3][1] return?", ["1", "2", "3", "Error"], 1],
+["Which method converts a string to lowercase?", ["lower()", "small()", "tolower()", "case()"], 0],
+["What does a tuple use for its usual literal syntax?", ["Square brackets", "Curly braces", "Parentheses", "Angle brackets"], 2]
+],
+
+Hard: [
+["What is the output of bool([])?", ["True", "False", "None", "Error"], 1],
+["What does *args allow in a function?", ["Any number of positional arguments", "Only keyword arguments", "Only integers", "No arguments"], 0],
+["Which statement creates a shallow copy of a list called items?", ["items.copy()", "items.clear()", "items.pop()", "items.sort()"], 0],
+["What is the output of 2 ** 3 ** 2?", ["64", "512", "256", "36"], 1],
+["Which keyword is used to create a generator function?", ["yield", "return", "generate", "async"], 0],
+["What does a Python decorator commonly do?", ["Deletes a function", "Wraps or modifies function behavior", "Converts a list to a tuple", "Stops a loop"], 1],
+["Which expression creates a list of squares from 0 to 3?", ["[x*x for x in range(4)]", "[x*2 for x in range(4)]", "range(4)*range(4)", "[4 for x in range(4)]"], 0],
+["What does isinstance(5, int) return?", ["5", "False", "True", "None"], 2],
+["What is the main purpose of __init__ in a class?", ["Destroy an object", "Initialize a new instance", "Import a module", "End a program"], 1],
+["Which structure is commonly used to ensure a file is closed automatically?", ["if statement", "with statement", "while loop", "lambda"], 1]
+]
+
+},
+
+"Web Development": {
+
+description: "Learn HTML, CSS, web pages and responsive design.",
+
+Easy: [
+["What does HTML stand for?", ["Hyper Text Markup Language", "High Text Machine Language", "Home Tool Markup Language", "Hyper Transfer Main Language"], 0],
+["Which tag creates a paragraph?", ["<h1>", "<p>", "<br>", "<div>"], 1],
+["Which tag creates a hyperlink?", ["<a>", "<link>", "<href>", "<url>"], 0],
+["Which attribute specifies an image location?", ["src", "alt", "href", "title"], 0],
+["Which tag creates the largest standard heading?", ["<h6>", "<head>", "<h1>", "<heading>"], 2],
+["Which language styles an HTML page?", ["Python", "CSS", "C", "SQL"], 1],
+["Which CSS property changes text color?", ["font-style", "background", "color", "text-size"], 2],
+["Which tag inserts an image?", ["<picture-text>", "<img>", "<image>", "<src>"], 1],
+["Which tag creates an unordered list?", ["<ol>", "<ul>", "<li>", "<list>"], 1],
+["Where does the page title usually go?", ["<body>", "<footer>", "<head>", "<main>"], 2]
+],
+
+Medium: [
+["Which CSS selector targets an element with id=\"main\"?", [".main", "#main", "main()", "*main"], 1],
+["Which CSS property adds space inside an element's border?", ["margin", "padding", "outline", "gap"], 1],
+["Which CSS property controls space outside an element?", ["padding", "border", "margin", "width"], 2],
+["Which HTML element is used for navigation links?", ["<nav>", "<aside>", "<article>", "<strong>"], 0],
+["Which attribute makes a link open in a new tab?", ["target=\"_blank\"", "new=\"tab\"", "open=\"true\"", "tab=\"new\""], 0],
+["Which CSS layout system uses display: flex?", ["Flexbox", "Grid only", "Float", "Inline text"], 0],
+["Which tag is used to connect an external CSS file?", ["<style>", "<css>", "<link>", "<script>"], 2],
+["What does responsive design aim to do?", ["Increase file size", "Adapt to different screen sizes", "Remove images", "Disable navigation"], 1],
+["Which input type is designed for email addresses?", ["text", "mail", "email", "address"], 2],
+["Which HTML attribute provides alternative text for an image?", ["title", "alt", "name", "value"], 1]
+],
+
+Hard: [
+["What does CSS specificity help determine?", ["Which rule takes priority", "How fast HTML loads", "The file extension", "The number of images"], 0],
+["Which selector targets direct child elements?", ["A B", "A > B", "A + B", "A ~ B"], 1],
+["What does box-sizing: border-box do?", ["Includes padding and border in the set width", "Removes padding", "Hides the border", "Changes the font"], 0],
+["Which CSS unit is relative to the root element's font size?", ["px", "em", "rem", "vh"], 2],
+["Which HTML element is most appropriate for self-contained content?", ["<article>", "<span>", "<br>", "<label>"], 0],
+["What is the purpose of the viewport meta tag?", ["Set browser history", "Help control layout on mobile screens", "Load JavaScript", "Create a footer"], 1],
+["Which CSS property controls the stacking order of positioned elements?", ["display", "z-index", "opacity", "overflow"], 1],
+["Which attribute connects a label to a form input?", ["name", "for", "action", "method"], 1],
+["What does the defer attribute do on an external script?", ["Runs it before HTML parsing", "Defers execution until parsing is complete", "Deletes the script", "Makes it CSS"], 1],
+["Which CSS function is commonly used to create responsive column sizes?", ["rgb()", "calc()", "url()", "rotate()"], 1]
+]
+
+},
+
+"JavaScript Programming": {
+
+description: "Practice JavaScript variables, functions, events and logic.",
+
+Easy: [
+["Which keyword declares a variable that can be reassigned?", ["const", "let", "static", "fixed"], 1],
+["Which symbol ends many JavaScript statements?", [";", ":", "#", "$"], 0],
+["Which function displays a message in the browser console?", ["print()", "echo()", "console.log()", "show()"], 2],
+["Which value represents a true or false condition?", ["Boolean", "String", "Array", "Object"], 0],
+["Which operator checks strict equality?", ["=", "==", "===", "!="], 2],
+["Which keyword defines a function?", ["def", "function", "method", "func"], 1],
+["Which event occurs when a user clicks an element?", ["hover", "submit", "click", "change"], 2],
+["Which method selects an element by its ID?", ["getElementById()", "queryAll()", "getClass()", "findId()"], 0],
+["Which brackets create an array literal?", ["{}", "()", "[]", "<>"], 2],
+["Which statement is used for decisions?", ["if", "print", "import", "return"], 0]
+],
+
+Medium: [
+["What is the result of typeof \"Hello\"?", ["number", "string", "boolean", "object"], 1],
+["What does Array.push() do?", ["Removes the first item", "Adds an item to the end", "Sorts an array", "Reverses an array"], 1],
+["What is the result of 5 + \"2\"?", ["7", "52", "3", "Error"], 1],
+["Which method converts JSON text into a JavaScript value?", ["JSON.stringify()", "JSON.parse()", "JSON.convert()", "JSON.read()"], 1],
+["Which loop is designed to iterate over iterable values?", ["for...of", "if...else", "switch", "try...catch"], 0],
+["What does addEventListener() do?", ["Adds an event handler", "Deletes an element", "Changes a URL", "Creates a variable"], 0],
+["Which method removes the last array element?", ["shift()", "slice()", "pop()", "unshift()"], 2],
+["What does the === operator compare?", ["Only values after conversion", "Value and type", "Only types", "Variable names"], 1],
+["Which keyword handles errors with a matching handler?", ["try", "loop", "switch", "class"], 0],
+["What does document.querySelector() return?", ["Every matching element", "The first matching element", "Only an ID", "A CSS file"], 1]
+],
+
+Hard: [
+["What is the result of Boolean(\"false\")?", ["False", "True", "undefined", "null"], 1],
+["Which array method returns a new array by transforming each item?", ["filter()", "map()", "push()", "pop()"], 1],
+["What does a Promise represent?", ["A future completion or failure of an asynchronous operation", "A CSS selector", "A loop counter", "A browser tab"], 0],
+["What does the spread syntax ... do with an iterable in an array literal?", ["Deletes its values", "Expands its elements", "Converts it to a string", "Sorts it"], 1],
+["What is a closure in JavaScript?", ["A function with access to its lexical outer scope", "A closed browser window", "A type of loop", "A CSS rule"], 0],
+["Which method creates a new array containing items that pass a test?", ["map()", "filter()", "join()", "push()"], 1],
+["What does async make a function return?", ["A string", "A Promise", "An array always", "A Boolean"], 1],
+["What does event.preventDefault() do?", ["Stops event bubbling", "Prevents the browser's default action", "Removes the event", "Reloads the page"], 1],
+["Which keyword prevents reassignment of a variable binding?", ["var", "let", "const", "function"], 2],
+["What does localStorage store data as?", ["Key-value strings", "Only numbers", "Functions", "HTML elements"], 0]
+]
+
+},
+
+"Computer Science Fundamentals": {
+
+description: "Explore computer systems, networks, data and algorithms.",
+
+Easy: [
+["What does CPU stand for?", ["Central Processing Unit", "Computer Power Utility", "Central Program User", "Control Processing User"], 0],
+["Which component is commonly called the brain of the computer?", ["Monitor", "CPU", "Keyboard", "Mouse"], 1],
+["Which device is used to enter text?", ["Monitor", "Printer", "Keyboard", "Speaker"], 2],
+["What does RAM stand for?", ["Read Access Memory", "Random Access Memory", "Run Active Memory", "Rapid Application Machine"], 1],
+["Which number system uses only 0 and 1?", ["Decimal", "Binary", "Octal", "Hexadecimal"], 1],
+["Which is an example of an operating system?", ["HTML", "Windows", "Google", "USB"], 1],
+["Which device displays visual output?", ["Keyboard", "Monitor", "Microphone", "Scanner"], 1],
+["What is the full form of URL?", ["Uniform Resource Locator", "Universal Read Link", "User Reference Location", "Unified Resource Line"], 0],
+["Which device connects computers in a local network?", ["Switch", "Printer", "Keyboard", "Webcam"], 0],
+["Which unit is commonly used to measure digital file size?", ["Meter", "Byte", "Liter", "Watt"], 1]
+],
+
+Medium: [
+["How many bits make one byte?", ["4", "8", "16", "32"], 1],
+["Which memory is generally volatile?", ["ROM", "RAM", "SSD", "Hard drive"], 1],
+["What does an IP address identify?", ["A network interface on an IP network", "A keyboard", "A file type", "A programming language"], 0],
+["Which protocol is commonly used for secure web browsing?", ["HTTP", "FTP", "HTTPS", "SMTP"], 2],
+["What is an algorithm?", ["A step-by-step procedure for solving a problem", "A computer screen", "A storage device", "A network cable"], 0],
+["Which data structure follows FIFO order?", ["Stack", "Queue", "Tree", "Graph"], 1],
+["Which data structure follows LIFO order?", ["Queue", "Array", "Stack", "Graph"], 2],
+["What is the binary representation of decimal 5?", ["100", "101", "110", "111"], 1],
+["Which type of network covers a small local area?", ["WAN", "LAN", "MAN", "PAN only"], 1],
+["What does SQL commonly help manage?", ["Relational databases", "Image editing", "Operating system booting", "Video playback"], 0]
+],
+
+Hard: [
+["What is the time complexity of binary search on a sorted array?", ["O(n)", "O(log n)", "O(n²)", "O(1) always"], 1],
+["Which traversal of a binary search tree visits keys in sorted order?", ["Preorder", "Postorder", "Inorder", "Level order"], 2],
+["What is the main purpose of an operating system scheduler?", ["Choose which process gets CPU time", "Design web pages", "Compress images", "Encrypt every file"], 0],
+["Which protocol translates domain names into IP addresses?", ["DNS", "HTTP", "SSH", "SMTP"], 0],
+["What is a database primary key?", ["A field that uniquely identifies a record", "A duplicate field", "A password for the database", "A backup file"], 0],
+["Which sorting algorithm repeatedly divides a list into smaller parts and merges them?", ["Bubble sort", "Selection sort", "Merge sort", "Insertion sort"], 2],
+["What is the purpose of a cache?", ["Store frequently used data for faster access", "Permanently replace RAM", "Connect a printer", "Compile source code"], 0],
+["Which concept allows multiple processes to make progress during overlapping time periods?", ["Concurrency", "Encryption", "Compression", "Formatting"], 0],
+["Which network layer is responsible for routing packets between networks in the OSI model?", ["Physical", "Data Link", "Network", "Presentation"], 2],
+["What is the main purpose of hashing in a hash table?", ["Map keys to positions or buckets", "Sort all values", "Encrypt a network", "Display a user interface"], 0]
+]
+
+}
+
+};
+
+
+/* =====================================
+   AUTHENTICATION
+   ===================================== */
+
+let currentUser = null;
+
+onAuthStateChanged(auth, (user) => {
+
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentUser = user;
+    displayCourses();
+
+});
+
+
+/* =====================================
+   DISPLAY COURSE AND QUIZ OPTIONS
+   ===================================== */
+
+const courseList = document.getElementById("courseList");
+
+function displayCourses() {
+
+    courseList.innerHTML = "";
+
+    for (let course in courses) {
+
+        let html = `
+        <div class="course-card">
+
+            <h2>${course}</h2>
+
+            <p class="course-description">
+                ${courses[course].description}
+            </p>
+
+            <div class="quiz-options">
+
+                <div class="quiz-option">
+                    <h3>Quiz 1</h3>
+                    <p class="easy">Easy Difficulty</p>
+                    <p>10 Questions</p>
+                    <button onclick="startQuiz('${course}', 'Easy')">
+                        Start Quiz
+                    </button>
+                </div>
+
+                <div class="quiz-option">
+                    <h3>Quiz 2</h3>
+                    <p class="medium">Medium Difficulty</p>
+                    <p>10 Questions</p>
+                    <button onclick="startQuiz('${course}', 'Medium')">
+                        Start Quiz
+                    </button>
+                </div>
+
+                <div class="quiz-option">
+                    <h3>Quiz 3</h3>
+                    <p class="hard">Hard Difficulty</p>
+                    <p>10 Questions</p>
+                    <button onclick="startQuiz('${course}', 'Hard')">
+                        Start Quiz
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        `;
+
+        courseList.innerHTML += html;
+    }
+}
+
+
+/* =====================================
+   QUIZ VARIABLES
+   ===================================== */
+
+let currentQuestions = [];
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = null;
+let currentCourse = "";
+let currentDifficulty = "";
+
+
+/* =====================================
+   START QUIZ
+   ===================================== */
+
+function startQuiz(course, difficulty) {
+
+    if (!currentUser) {
+        alert("Please log in first.");
+        return;
+    }
+
+    currentCourse = course;
+    currentDifficulty = difficulty;
+
+    currentQuestions = courses[course][difficulty];
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("intro").style.display = "none";
+    courseList.style.display = "none";
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("quizScreen").style.display = "block";
+
+    document.getElementById("quizTitle").textContent =
+        course + " - " + difficulty + " Quiz";
+
+    document.getElementById("difficultyLabel").textContent =
+        difficulty + " Difficulty";
+
+    showQuestion();
+}
+
+
+/* =====================================
+   SHOW QUESTION
+   ===================================== */
+
+function showQuestion() {
+
+    selectedAnswer = null;
+
+    let q = currentQuestions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "Question " + (currentQuestion + 1) + " of 10";
+
+    document.getElementById("progress").style.width =
+        ((currentQuestion + 1) / 10 * 100) + "%";
+
+    document.getElementById("questionText").textContent = q[0];
+
+    let container = document.getElementById("answerContainer");
+
+    container.innerHTML = "";
+
+    q[1].forEach((answer, index) => {
+
+        let button = document.createElement("button");
+
+        button.className = "answer-option";
+
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + answer;
+
+        button.onclick = function() {
+            selectAnswer(index, button);
+        };
+
+        container.appendChild(button);
+
+    });
+
+    document.getElementById("nextButton").disabled = true;
+
+    document.getElementById("nextButton").textContent =
+        currentQuestion === 9 ? "Finish Quiz" : "Next Question";
+}
+
+
+/* =====================================
+   SELECT ANSWER
+   ===================================== */
+
+function selectAnswer(index, button) {
+
+    selectedAnswer = index;
+
+    let buttons = document.querySelectorAll(".answer-option");
+
+    buttons.forEach(btn => {
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    document.getElementById("nextButton").disabled = false;
+}
+
+
+/* =====================================
+   NEXT QUESTION
+   ===================================== */
+
+function nextQuestion() {
+
+    if (selectedAnswer === null) {
+        return;
+    }
+
+    if (selectedAnswer === currentQuestions[currentQuestion][2]) {
+        score++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < currentQuestions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+
+/* =====================================
+   SHOW RESULT
+   ===================================== */
+
+async function showResult() {
+
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        score + " / 10";
+
+    document.getElementById("resultDetails").textContent =
+        "You completed the " + currentDifficulty +
+        " quiz in " + currentCourse + ". Saving your result...";
+
+    let message = "";
+
+    if (score === 10) {
+        message = "Excellent! Perfect Score!";
+    }
+    else if (score >= 8) {
+        message = "Great Work! You have a strong understanding.";
+    }
+    else if (score >= 6) {
+        message = "Good Effort! Keep practising.";
+    }
+    else if (score >= 4) {
+        message = "Keep Learning! You can improve.";
+    }
+    else {
+        message = "Don't Give Up! Review the lessons and try again.";
+    }
+
+    document.getElementById("resultMessage").textContent = message;
+
+    await saveQuizResult();
+}
+
+
+/* =====================================
+   SAVE QUIZ RESULT TO FIREBASE
+   ===================================== */
+
+async function saveQuizResult() {
+
+    if (!currentUser) {
+
+        document.getElementById("resultDetails").textContent =
+            "You must be logged in to save your quiz result.";
+
+        return;
+    }
+
+    try {
+
+        const courseId = currentCourse
+            .toLowerCase()
+            .replaceAll(" ", "_");
+
+        const difficultyId = currentDifficulty.toLowerCase();
+
+        const quizId = courseId + "_" + difficultyId;
+
+        const quizRef = doc(
+            db,
+            "users",
+            currentUser.uid,
+            "quizProgress",
+            quizId
+        );
+
+        await setDoc(quizRef, {
+
+            course: currentCourse,
+            difficulty: currentDifficulty,
+            score: score,
+            totalQuestions: 10,
+            completed: true,
+            updatedAt: serverTimestamp()
+
+        }, { merge: true });
+
+        document.getElementById("resultDetails").textContent =
+            "Your result has been successfully saved to your LearnHub account!";
+
+    } catch (error) {
+
+        console.error("Quiz saving error:", error);
+
+        document.getElementById("resultDetails").textContent =
+            "Your quiz was completed, but the result could not be saved. Please try again.";
+
+    }
+}
+
+
+/* =====================================
+   RESTART QUIZ
+   ===================================== */
+
+function restartQuiz() {
+
+    startQuiz(currentCourse, currentDifficulty);
+
+}
+
+
+/* =====================================
+   BACK TO COURSE LIST
+   ===================================== */
+
+function goBack() {
+
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "none";
+
+    document.getElementById("intro").style.display = "block";
+    courseList.style.display = "block";
+
+}
+
+
+/* =====================================
+   MAKE FUNCTIONS AVAILABLE TO HTML
+   ===================================== */
+
+window.startQuiz = startQuiz;
+window.nextQuestion = nextQuestion;
+window.restartQuiz = restartQuiz;
+window.goBack = goBack;
+
+</script>
+
+</body>
+</html>

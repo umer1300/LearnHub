@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #102a43;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #d9e6f2;
+            font-size: 16px;
+        }
+
+        nav {
+            background-color: #173f5f;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #58d5c9;
+        }
+
+        main {
+            width: 85%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        h2 {
+            color: #102a43;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #176b87;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* DIFFERENT COURSE BUTTONS */
+
+        .course-button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 23px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            background-color: #176b87;
+            color: white;
+            border: 2px solid #176b87;
+        }
+
+        .primary-button:hover {
+            background-color: #102a43;
+            border-color: #102a43;
+        }
+
+        .secondary-button {
+            background-color: white;
+            color: #176b87;
+            border: 2px solid #176b87;
+        }
+
+        .secondary-button:hover {
+            background-color: #58d5c9;
+            color: #102a43;
+            border-color: #58d5c9;
+        }
+
+        footer {
+            background-color: #102a43;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 650px) {
+            main {
+                width: 92%;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+                font-size: 14px;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>LearnHub</h1>
+
+        <nav>
+            <a href="introo.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="courses.html">Courses</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="progress.html">My Progress</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Welcome To LearnHub</h2>
+
+            <p>
+                Welcome to LearnHub. LearnHub is an online learning
+                platform where students can explore different courses,
+                learn new skills and take quizzes to test their knowledge.
+            </p>
+
+            <a href="courses.html" class="course-button primary-button">
+                Explore Courses →
+            </a>
+        </section>
+
+        <section>
+            <h2>Why Choose LearnHub?</h2>
+
+            <h3>Flexible Learning</h3>
+            <p>Learn at your own pace and whenever you want.</p>
+
+            <h3>Quality Courses</h3>
+            <p>Explore different subjects and improve your knowledge.</p>
+
+            <h3>Test Your Knowledge</h3>
+            <p>Attempt quizzes to evaluate your understanding.</p>
+        </section>
+
+        <section>
+            <h2>Start Learning Today!</h2>
+
+            <p>
+                Explore our courses and improve your skills with LearnHub.
+            </p>
+
+            <a href="courses.html" class="course-button secondary-button">
+                View All Courses →
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LearnHub. All Rights Reserved.</p>
+        <p>Empowering Students Through Online Learning.</p>
+    </footer>
+
+    <script type="module" src="auth-guard.js"></script>
+
+</body>
+</html>
